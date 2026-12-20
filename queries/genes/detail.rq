@@ -4,14 +4,14 @@ PREFIX aopo: <http://aopkb.org/aop_ontology#>
 PREFIX aopwiki: <https://aopwiki.rdf.bigcat-bioinformatics.org/>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX edam: <http://edamontology.org/>
-PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?field ?value ?title ?up ?down ?ner ?regex
 FROM <urn:aopwiki:graph>
 WHERE {
   { ?__gene a ?value . BIND("type" AS ?field) }
   UNION { ?__gene rdfs:label ?value . BIND("symbol" AS ?field) }
-  UNION { ?__gene owl:sameAs ?value . BIND("xref" AS ?field) }
+  UNION { ?__gene skos:exactMatch|skos:closeMatch ?value . BIND("xref" AS ?field) }
   UNION {
     ?value edam:data_1025 ?__gene ;
       a aopo:KeyEvent .
