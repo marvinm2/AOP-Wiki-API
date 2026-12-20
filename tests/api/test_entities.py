@@ -206,6 +206,10 @@ def test_gene_detail_by_symbol(client: TestClient, virtuoso: FakeVirtuoso):
         {"id": 5, "upstream_id": 18, "downstream_id": 20, "detected_by": "regex"}
     ]
     assert data["aops"] == [{"id": 21, "title": "X"}]
+    # AOPWikiRDF's tiered xrefs keep gene cross-references only as SKOS mappings.
+    query = next(q for q in virtuoso.queries if 'BIND("xref" AS ?field)' in q)
+    assert "skos:exactMatch|skos:closeMatch ?value" in query
+    assert "owl:sameAs" not in query
 
 
 def test_unknown_gene_is_404(client: TestClient, virtuoso: FakeVirtuoso):
