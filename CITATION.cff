@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "AOP-Wiki API"
+abstract: "REST API for the AOP-Wiki RDF data."
+authors:
+  - family-names: Martens
+    given-names: Marvin
+    orcid: "https://orcid.org/0000-0003-2230-0840"
+    affiliation: "Department of Translational Genomics, Maastricht University"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/marvinm2/AOP-Wiki-API"
+url: "https://aopwiki.rdf.bigcat-bioinformatics.org/api/docs"
+keywords:
+  - AOP-Wiki
+  - adverse outcome pathways
+  - RDF
+  - REST API
+  - toxicology
